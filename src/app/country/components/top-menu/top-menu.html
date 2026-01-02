@@ -1,0 +1,108 @@
+<nav class="p-4 w-full">
+  <ul class="menu menu-horizontal bg-base-200 rounded-box mt-6">
+    <li>
+      <a
+        class="tooltip btn"
+        data-tip="Por capital"
+        routerLink="by-capital"
+        routerLinkActive="btn-primary"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          class="h-5 w-5"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"
+          />
+        </svg>
+      </a>
+    </li>
+    <li>
+      <a
+        class="tooltip btn"
+        data-tip="Por país"
+        routerLink="by-country"
+        routerLinkActive="btn-primary"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+          <defs>
+            <mask id="SVGmx43bbEM">
+              <path
+                fill="none"
+                stroke="#fff"
+                stroke-dasharray="60"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M12 3c4.97 0 9 4.03 9 9c0 4.97 -4.03 9 -9 9c-4.97 0 -9 -4.03 -9 -9c0 -4.97 4.03 -9 9 -9Z"
+              >
+                <animate fill="freeze" attributeName="stroke-dashoffset" dur="0.6s" values="60;0" />
+              </path>
+              <path fill="#fff" d="M11 11l1 1l1 1l-1 -1Z" transform="rotate(-180 12 12)">
+                <animate
+                  fill="freeze"
+                  attributeName="d"
+                  begin="0.6s"
+                  dur="0.3s"
+                  to="M10.2 10.2l6.8 -3.2l-3.2 6.8l-6.8 3.2Z"
+                />
+                <animateTransform
+                  attributeName="transform"
+                  begin="0.6s"
+                  dur="9s"
+                  keyTimes="0;0.8;0.3;0.36;0.42;0.5;0.58;0.65;0.76;0.84;0.92;1"
+                  repeatCount="indefinite"
+                  type="rotate"
+                  values="-180 12 12;0 12 12;0 12 12;270 12 12;-90 12 12;0 12 12;-180 12 12;-35 12 12;-45 12 12;-110 12 12;-135 12 12;-180 12 12"
+                />
+              </path>
+              <circle cx="12" cy="12">
+                <animate fill="freeze" attributeName="r" begin="0.6s" dur="0.3s" to="1" />
+              </circle>
+            </mask>
+          </defs>
+          <path fill="currentColor" d="M0 0h24v24H0z" mask="url(#SVGmx43bbEM)" />
+        </svg>
+      </a>
+    </li>
+    <li>
+      <a
+        class="tooltip btn"
+        data-tip="Por región"
+        routerLink="by-region"
+        routerLinkActive="btn-primary"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+          <path
+            fill="none"
+            stroke="currentColor"
+            stroke-dasharray="48"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M12 20.5c0 0 -6 -7 -6 -11.5c0 -3.31 2.69 -6 6 -6c3.31 0 6 2.69 6 6c0 4.5 -6 11.5 -6 11.5Z"
+          >
+            <animate fill="freeze" attributeName="stroke-dashoffset" dur="0.6s" values="48;0" />
+            <animateTransform
+              attributeName="transform"
+              dur="3s"
+              keyTimes="0;0.3;0.4;0.54;0.6;0.68;0.7;1"
+              repeatCount="indefinite"
+              type="rotate"
+              values="0 12 20.5;0 12 20.5;-8 12 20.5;0 12 20.5;5 12 20.5;-2 12 20.5;0 12 20.5;0 12 20.5"
+            />
+          </path>
+          <circle cx="12" cy="9" fill="currentColor">
+            <animate fill="freeze" attributeName="r" begin="0.7s" dur="0.2s" to="2.5" />
+          </circle>
+        </svg>
+      </a>
+    </li>
+  </ul>
+</nav>
