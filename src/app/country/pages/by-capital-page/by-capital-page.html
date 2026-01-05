@@ -1,38 +1,6 @@
 <!-- -search-input -->
-<section class="flex row gap-2 mt-2">
-  <input
-    type="text"
-    class="input input-bordered mr-2 w-56"
-    placeholder="Buscar por capital"
-    autofocus
-    #txtSearch
-    (keyup.enter)="onSearch(txtSearch.value)"
-  />
-
-  <button class="btn btn-primary" (click)="onSearch(txtSearch.value)">Buscar</button>
-</section>
+<country-search-input (value)="onSearch($event)" placeholder="Buscar por capital" />
 <!-- Fin -search-input -->
 
 <!-- country-list como otro componente -->
-<section>
-  <div class="overflow-x-auto">
-    <table class="table table-md mt-2 w-full">
-      <!-- head -->
-      <thead>
-        <tr>
-          <th>#</th>
-          <th>Icono</th>
-          <th>Bandera</th>
-          <th>Nombre</th>
-          <th>Capital</th>
-          <th>Población</th>
-          <th></th>
-        </tr>
-      </thead>
-      <tbody>
-        <!-- row 1 -->
-        <tr class="hover:bg-base-300"></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
+<country-list />

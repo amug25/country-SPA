@@ -12,13 +12,14 @@ export const countryRoutes: Routes = [
         path: 'by-capital',
         component: ByCapitalPage,
       },
-      {
-        path: '**',
-        redirectTo: 'by-capital',
-      },
+
       {
         path: 'by-region',
         component: ByRegionPage,
+      },
+      {
+        path: '**',
+        redirectTo: 'by-capital',
       },
     ],
   },
