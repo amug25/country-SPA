@@ -2,7 +2,7 @@ import { Component, inject, signal } from '@angular/core';
 import { CountryList } from '../../components/country-list/country-list';
 import { SearchInput } from '../../components/search-input/search-input';
 import { CountryService } from '../../services/country';
-import { RESTCountry } from '../../interfaces/rest-countries.interfaces';
+import { Country } from '../../interfaces/country.interface';
 
 @Component({
   selector: 'by-capital-page',
@@ -14,7 +14,7 @@ export class ByCapitalPage {
 
   isLoading = signal(false);
   isError = signal<string | null>(null);
-  countries = signal<RESTCountry[]>([]);
+  countries = signal<Country[]>([]);
 
   onSearch(query: string) {
     if (this.isLoading()) return;
@@ -22,11 +22,10 @@ export class ByCapitalPage {
     this.isLoading.set(true);
     this.isError.set(null);
 
-    this.countryService.searchByCapital(query).subscribe((resp) => {
+    this.countryService.searchByCapital(query).subscribe((countries) => {
       this.isLoading.set(false);
-      this.countries.set(resp);
-
-      console.log(resp);
+      this.countries.set(countries);
+      console.log(countries);
     });
   }
 }
