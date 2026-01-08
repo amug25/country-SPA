@@ -1,7 +1,9 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject, resource, signal } from '@angular/core';
 import { SearchInput } from '../../components/search-input/search-input';
 import { CountryList } from '../../components/country-list/country-list';
 import { RESTCountry } from '../../interfaces/rest-countries.interfaces';
+import { firstValueFrom } from 'rxjs';
+import { CountryService } from '../../services/country.service';
 
 @Component({
   selector: 'by-country-page',
@@ -9,9 +11,16 @@ import { RESTCountry } from '../../interfaces/rest-countries.interfaces';
   templateUrl: './by-country-page.html',
 })
 export class ByCountryPage {
-  countries = signal<RESTCountry[]>([]);
+  countryService = inject(CountryService);
 
-  onSearch(value: string) {
-    console.log({ value });
-  }
+  query = signal('');
+
+  countryResource = resource({
+    params: () => ({ query: this.query() }),
+    loader: async ({ params }) => {
+      if (!params.query) return [];
+
+      return await firstValueFrom(this.countryService.searchByCountry(params.query));
+    },
+  });
 }

@@ -2,7 +2,6 @@ import type { Country } from '../interfaces/country.interface';
 import type { RESTCountry } from '../interfaces/rest-countries.interfaces';
 
 export class CountryMapper {
-  // staticRestCountry => Country
   static mapRESTCountryToCountry(restCountry: RESTCountry): Country {
     return {
       cca2: restCountry.cca2,
@@ -11,9 +10,10 @@ export class CountryMapper {
       name: restCountry.translations['spa'].common ?? 'No Spanish Name',
       capital: restCountry.capital.join(','),
       population: restCountry.population,
+      subRegion: restCountry.region,
     };
   }
-  // static RestCountry[]=> Country[]
+
   static mapRESTCountryArrayToCountryArray(restCountries: RESTCountry[]): Country[] {
     return restCountries.map(this.mapRESTCountryToCountry);
   }
